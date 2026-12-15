@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAren erabilera · BigarrenBira</title>
+<meta name="description" content="BigarrenBira proiektuan IA tresnekin (Claude, Codex) egindakoaren egunkaria: prompt-ak, zer erabili den, zer baztertu den eta zer dagoen frogatzeko.">
+<meta name="theme-color" content="#f2f8f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c1a1b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="eu_ES">
+<meta property="og:title" content="IAren erabilera · BigarrenBira">
+<meta property="og:description" content="BigarrenBira proiektuan IA tresnekin (Claude, Codex) egindakoaren egunkaria: prompt-ak, zer erabili den, zer baztertu den eta zer dagoen frogatzeko.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%230a5a5f'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 24A9 9 0 0 1 33 24'/%3E%3Cpath d='M33 24A9 9 0 0 1 15 24'/%3E%3Cpath d='M29.5 24.5 33 29l3.5-4.5'/%3E%3Cpath d='M11.5 23.5 15 19l3.5 4.5'/%3E%3C/g%3E%3Ccircle cx='24' cy='24' r='3' fill='%23ffb62e'/%3E%3C/svg%3E" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+/* Laguntza-klaseak (inline estilo errepikatuen ordez) eta ukitzeko helburu minimoak */
+.mt-1 { margin-top: 1rem; } .mt-75 { margin-top: .75rem; } .mt-5 { margin-top: .5rem; } .mt-6 { margin-top: .6rem; } .mt-9 { margin-top: .9rem; }
+.pre-wrap { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .5rem; }
+.pre-box { white-space: pre-wrap; overflow-wrap: anywhere; margin: .75rem 0 0; padding: .75rem; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .95rem; }
+.alt details > summary, .image-credits > summary, .hero-video summary { cursor: pointer; padding-block: .7rem; }
+.hero-video summary { display: list-item; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#edukia">Joan edukira</a>
+<div class="wrap">
+
+<header class="top" id="hasiera">
+  <a class="brand" href="index.html" aria-label="BigarrenBira, hasierako orrira">
+    <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+      <rect class="logo-bg" width="48" height="48" rx="12"/>
+      <path class="logo-ln" d="M15 24A9 9 0 0 1 33 24"/>
+      <path class="logo-ln" d="M33 24A9 9 0 0 1 15 24"/>
+      <path class="logo-ln" d="M29.5 24.5 33 29l3.5-4.5"/>
+      <path class="logo-ln" d="M11.5 23.5 15 19l3.5 4.5"/>
+      <circle class="logo-dot" cx="24" cy="24" r="3"/>
+    </svg>
+    BigarrenBira
+  </a>
+  <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menua</button>
+  <nav class="nav" id="nav" aria-label="Atal nagusiak">
+    <a href="index.html">Hasiera</a>
+    <a href="index.html#emaitzak">Emaitzak</a>
+    <a href="index.html#kostuak">Kostuak</a>
+    <a href="index.html#ia-egunkaria">Iturriak</a>
+    <a href="ia-erabilera.html" aria-current="page">IA erabilera</a>
+  </nav>
+</header>
+
+<main id="edukia">
+
+<section class="sec" aria-labelledby="ia-t">
+  <div class="head">
+    <span class="chip chip--todo eyebrow">Frogak osatzeko</span>
+    <h1 id="ia-t">IAren erabileraren egunkaria</h1>
+    <p class="lead">Zer egin duen IAk eta zer egin dugun gure taldeak, gardentasunez. Prompt batzuk hitzez hitzekoak dira; beste batzuk laburpenak dira, eta horrela adierazita daude. Pantaila-argazkiak ez ditugu oraindik gehitu.</p>
+    <p class="mt-1"><a class="btn btn--ghost btn--small" href="index.html#ia-egunkaria">← Itzuli webgune nagusira</a></p>
+  </div>
+
+  <div id="egunkaria">
+  <details class="card mt-1">
+    <summary>1. Ideia eta errubrikaren ebaluazioa · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Proiektuaren ideia (eskola-materialaren bigarren bizitza), testuingurua eta errubrikako irizpideak eman ziren. Ebaluazioa, falta ziren datuak eta bost galdera eskatu ziren, eta ez asmatzeko eskatu zen. Jatorrizko prompta gaztelaniaz eta euskaraz dago.</dd></div>
+      <div><dt>Helburua</dt><dd>Ideia errubrikaren arabera aztertzea eta zer froga falta ziren jakitea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Irizpide bakoitzaren ebaluazioa, falta ziren datuen zerrenda (inkesta, alternatibak, kostuak, baliozkotzea) eta bost galderak.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>2. Webgunearen sorrera · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong> Euskarazko webgune bat sortzeko prompta, datuen zintzotasun-arauekin.<details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-box">Sortu euskarazko webgune profesional eta erabilerraza, ikasgelako “IA vs IA” proiekturako. Claude-ren doako bertsioa erabiltzen ari naiz; erabili doako funtzioak soilik. Artifacts aukera baduzu, eraiki web-prototipo interaktibo bat. Bestela, eman Google Sites-en kopiatzeko prest dagoen egitura eta testua.
+
+PROIEKTUA
+Izena: BigarrenBira
+Ideia: gure ikastetxeko ikasleek erabiltzen ez duten eskola-materiala, hala nola liburuak, kalkulagailuak eta kirol-materiala, trukatzeko edo mailegatzeko sistema. Webguneak proiektua azaldu, interesa neurtu eta truke pilotu baten berri eman behar du.
+
+TESTUINGURUA
+- Toki proposatua: Andoaingo ikastetxe bat.
+- Publikoa: ikastetxeko ikasleak.
+- Taldea: [taldekideen izenak gehituko ditugu gero; ez erakutsi izenik webgune publikoan].
+- Inkesta edo elkarrizketa errealak: oraindik ez ditugu egin.
+- Benetako datuak eta kostuak: oraindik ez ditugu bildu.
+- Ez dakigu oraindik ikastetxean antzeko zerbitzurik dagoen.
+
+GARRANTZITSUA: DATUEN ZINTZOTASUNA
+Ez asmatu inkesta-erantzunik, elkarrizketarik, kosturik, iturririk, baimenik edo ikastetxearen jardunari buruzko informaziorik. Ez aurkeztu fikziozko emaitzarik benetako datu gisa.
+Webgunearen maketa erakusteko adibide zenbakidunak behar badira, markatu argi eta behin eta berriz:
+“ADIBIDE FIKTIZIOA — ez dira benetako inkesta-emaitzak. Ez erabili proiektuaren benetako ebidentzia gisa.”
+Lehenetsitako diseinuan, erabili [BENETAKO DATUA GEHITU] markatzaileak, eta ez erakutsi fikziozko emaitzarik erabiltzaileari datu erreal gisa.
+Benetako emaitzak jaso ondoren bakarrik eguneratuko ditugu webgunea.
+
+WEBGUNEAN SARTU
+1. Hasierako orria: izena, eslogana, proiektuaren azalpen laburra eta “Eman zure iritzia” deia.
+2. Arazoa: zergatik aztertzen ari garen erabil daitekeen materiala alferrik geratzen ote den. Aurkeztu hipotesi gisa, frogatutako egitatea balitz bezala ez.
+3. Proposamena: materiala trukatzeko edo mailegatzeko modu sinplea.
+4. Nola funtzionatuko lukeen: materiala eskaini, egoera egiaztatu, truke edo mailegu arauak adostu, entrega egin eta itzulketa edo trukea erregistratu. Argitu hau proposatutako prozesua dela, ikastetxearen baimena behar duena.
+5. Inkesta: gehitu beheko galdera-proposamenak, Google Forms-era eramateko moduan.
+6. Ikerketa-emaitzak: oraingoz, [BENETAKO EMAITZAK GEHITU] eremuak. Ez erakutsi emaitzarik asmatu.
+7. Alternatibak: alderatu gutxienez hiru aukera egiazta daitezkeenean: ikasleen arteko ahozko trukea, mezularitza-talde bat eta bigarren eskuko denda edo plataforma bat. Ez aldarrikatu zerbitzu zehatzak ikastetxean badaudela egiaztatu gabe. Eman alderatzeko irizpideak: erabilera erraztasuna, konfiantza, kostua eta materialaren eskuragarritasuna.
+8. Baliabideak eta kostuak: erabili soilik egiaztatutako datuak; ezezagunak [KOSTUA EGIAZTATU] gisa markatu.
+9. Proba pilotua: proposatu aste bateko edo bi asteko proba txiki bat, ikastetxearen baimena eta arduradunak aurrez adostuta.
+10. FAQ, pribatutasun-oharra eta harremanetarako atala. Ez eskatu izen-abizenik, telefonorik edo helbiderik; ez argitaratu ikasleen datu pertsonalik.
+
+INKESTA-GALDERA PROPOSAMENAK
+Sortu Google Forms-era kopiatzeko moduko inkesta labur bat, 15 erantzun edo gehiago biltzeko. Galdera hauek erabili edo hobetu:
+- Erabili al duzu azken urtean ia erabili gabeko eskola-materialik?
+- Ba al duzu egoera onean dagoen eta jada erabiltzen ez duzun materialik?
+- Zein material trukatuko edo mailegatuko zenuke? (liburuak, kalkulagailua, kirol-materiala, bestelakoa)
+- Erabiliko al zenuke ikastetxean truke edo mailegu sistema bat?
+- Zer izango litzateke garrantzitsuena? (doakotasuna, materialaren egoera, erraztasuna, konfiantza, bestelakoa)
+- Zer kezka edo baldintza izango zenituzke?
+- Zein da zure iradokizuna?
+Ez eskatu izenik edo harremanetarako daturik. Gehitu “Ez erantzun nahi baduzu, utzi hutsik” aukera egokia den tokietan.
+
+EMAITZAK ETA DATUAK
+Ez sortu benetako emaitzarik. Horren ordez, webgunerako emaitza-txartel hutsak diseinatu:
+- Inkestatutako pertsona kopurua: [BENETAKO KOPURUA]
+- Trukean interesa agertu dutenen kopurua/ehunekoa: [BENETAKO EMAITZA]
+- Gehien eskatutako materiala: [BENETAKO EMAITZA]
+- Jaso ditugun kezka nagusiak: [BENETAKO EMAITZAK]
+- Inkestaren ondorioz egindako aldaketa: [AZALDU BENETAKO ALDAKETA]
+Ehunekoak kalkulatzeko, erabili erantzun kopuru erreala eta erakutsi kalkulua edo izendatzailea.
+
+DISEINUA
+- Eduki guztia euskaraz, euskara naturalean eta ulerterrazean.
+- Diseinu atsegina, sinesgarria, mugikorretarako egokia eta irisgarria.
+- Erabili izen hau: BigarrenBira. Eslogan proposamena: “Erabili berriro, partekatu gehiago.”
+- Proposatu kolore-paleta eta irudi-estiloa. Erabili ikono edo marrazki generikoak, ez pertsonen argazkirik baimenik gabe.
+- Ez sortu webguneak datu pertsonalak biltzen dituela ematen duen formulariorik.
+
+ERRUBRIKAKO 10ERAKO LANA
+Webguneak erakutsi behar ditu arazo zehatza, publiko argia, proposamen originala, alternatiben alderaketa, funtzionamendua, baliabide eta kostu egiaztagarriak, benetako erabiltzaileen baliozkotzea eta horren ondorioz egindako aldaketak. Baina gaur egun ez dugu ebidentzia errealik; beraz, hutsuneak agerian utzi, ez bete.
+Gainera, ez aurkeztu webgunea baliozkotuta, ikastetxeak onartuta edo martxan dagoela hori benetan gertatu arte.
+
+LEHENENGO ERANTZUNEAN
+Sortu webgunearen lehen prototipoa edo, ezin baduzu, Google Sites-erako egitura osoa eta testuak. Ondoren, zerrendatu falta diren benetako datuak eta azaldu nola bildu. Ez egin galderak bakarrik eta ez gelditu lehen urratsean.</pre></details></dd></div>
+      <div><dt>Helburua</dt><dd>BigarrenBira webgunearen lehen prototipoa sortzea, daturik asmatu gabe.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Hamar ataleko webgune interaktiboa eta inkesta-galderak. Falta ziren datu guztiak markatzaileekin utzi ziren.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Claude-k JavaScript-aren sintaxia egiaztatu zuen eta ez zegoela asmatutako zenbakirik ikusi zuen. Taldearen erabakia: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>3. Kodea hiru fitxategitan · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Webgunea ordenagailuan editatzeko, kode osoa <code>index.html</code>, <code>style.css</code> eta <code>script.js</code> fitxategietan eskatu zen, ordainpeko mendekotasunik gabe eta euskarazko testuarekin. Jatorrizko prompta gaztelaniaz dago.</dd></div>
+      <div><dt>Helburua</dt><dd>Webgunea ordenagailuan editatu ahal izatea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Hiru fitxategiak eta erabilera-argibideak. Claude-k egiaztatu zuen edukia argitaratutako bertsioarekin bat zetorrela.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>4. Inkestaren emaitzak · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong> Inkestaren emaitzak sartzeko prompta (2026-11-25eko datuekin).<details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-box">Sortu eta eguneratu “BigarrenBira” izeneko webgunea. Proiektuaren helburua ikasleek egoera onean duten baina erabiltzen ez duten eskola-materiala berrerabiltzea edo elkarri ematea da.
+
+HIZKUNTZA
+Webguneko testu guztia euskaraz idatzi. Erabili DBHko ikasleek erraz ulertzeko moduko euskara argi eta naturala. Ez utzi gaztelaniazko testurik.
+
+PROIEKTUAREN TESTUINGURUA
+Proiektua ikastetxean erabiltzen ez den eskola-materiala trukatzeko edo berrerabiltzeko ideia da. Inkesta Google Forms bidez egin zaie ikasleei, eta helburua benetako beharra dagoen jakitea da. Ez aurkeztu proiektua jada martxan balego bezala: proposamena eta inkestaren emaitzak bereizita azaldu.
+
+INKESTAREN EMAITZAK — 2026-11-25ean egiaztatutakoak
+Guztira: 37 erantzun.
+
+1. galdera: “Azken ikasturtean, izan duzu ia erabili gabeko eskola-materialik?”
+- Bai: 19 (%51,4)
+- Ez: 8 (%21,6)
+- Ez dakit: 9 (%24,3)
+- Ez dut erantzun nahi: 1 (%2,7)
+
+2. galdera: “Orain, egoera onean dagoen eta jada erabiltzen ez duzun materialik baduzu?”
+- Bai: 22 (%59,5)
+- Ez: 11 (%29,7)
+- Ez dakit: 4 (%10,8)
+
+3. galdera: [SARTU HEMEN GALDERAREN EMAITZAK]
+4. galdera: [SARTU HEMEN GALDERAREN EMAITZAK]
+
+Ez asmatu falta diren datuak. Daturik ematen ez bada, ez erakutsi galdera horien grafikorik edo ondoriorik; jarri “Emaitza hauek oraindik gehitu gabe daude” mezua.
+
+WEBGUNEAREN ATALAK
+1. Hasiera: proiektuaren izena, esaldi erakargarri labur bat eta helburua.
+2. Arazoa: ikasle batzuek behar ez duten materiala etxean gordetzen dutela eta beste batzuek material hori behar dezaketela azaldu. Ez egin baieztapen orokorrik inkestak frogatzen ez duena.
+3. Inkestaren emaitzak: erakutsi erantzun kopurua, galdera bakoitza eta erantzunen kopuruak eta ehunekoak. Erabili grafiko sinple eta irakurgarriak. Adierazi emaitzen data eta laginaren tamaina (n=37). Azaldu emaitzak inkestan parte hartu duten ikasleenak direla, eta ez dutela zertan ikastetxe osoaren iritzia ordezkatu.
+4. Proposatutako irtenbidea: azaldu BigarrenBira nola antola litekeen urratsez urrats: materiala jasotzea, egoera egiaztatzea, sailkatzea, zerrenda egitea eta ikasleen artean banatzea edo trukatzea. Aurkeztu pauso horiek proposamen gisa, oraindik egin ez badira.
+5. Baliabideak eta bideragarritasuna: zerrendatu behar liratekeen gauzak, adibidez, materiala gordetzeko gune bat, kutxak edo apalak, sailkapen-etiketak eta arduradunak. Bereizi zer dagoen baieztatuta eta zer den aurreikuspenezko proposamena. Ez asmatu kosturik; ez badago daturik, adierazi kostua kalkulatu gabe dagoela.
+6. Onurak eta mugak: azaldu berrerabilpenak hondakinak murrizten eta materialari beste erabilera bat ematen lagun dezakeela. Aipatu ere antolaketa, materialaren egoera eta parte-hartzea kontuan hartu beharko direla.
+7. Hurrengo pausoak: erakutsi nola probatu daitekeen ideia eskala txikian eta nola neurtu arrakasta: jasotako materialen kopurua, berrerabilitako materialen kopurua eta parte-hartzaileen kopurua.
+8. Iturriak eta IAren erabilera: utzi toki bat iturri fidagarriak gehitzeko, benetan kontsultatu ondoren. Gehitu IAren erabilerari buruzko azalpen garden bat: zertan lagundu duen, zer berrikusi den eta zer zuzenketa egin diren. Ez asmatu iturririk edo prozesurik.
+
+DISEINUA ETA FUNTZIOAK
+Egin webgune erakargarri, txukun eta erabilerraza, DBHko ikasleentzat. Diseinuak mugikorrean eta ordenagailuan ondo funtzionatu behar du, testuak irakurgarriak izan, eta koloreek kontraste egokia izan. Erabili menu argi bat, atal bakoitzera eramaten duten estekekin. Gehitu grafikoen testu bidezko azalpenak ere, informazioa grafikoak ikusi ezin dituztenek ulertu ahal izateko.
+
+DATUAK EGUNERATZEKO AGINDUA
+Emaitza berriak ematen dizkidanean, eguneratu webguneko datuak eta grafikoak, eta kalkulatu ehunekoak erantzun kopuruetatik. Galdera bakoitzeko erantzun kopuruen batura erantzun kopuru osoarekin bat ez badator, adierazi eta eskatu datuak egiaztatzeko. Ez aldatu datuak ezkutuan, ez asmatu, eta ez sortu inkestak erakusten ez duen ondoriorik. Eguneratze bakoitzean data eta erantzun kopuru berria ere aldatu.
+
+Emaitza berriak bidaltzeko formatua:
+- Eguneratze-data:
+- Erantzun kopuru osoa:
+- 1. galdera: erantzun-aukera bakoitza eta kopurua
+- 2. galdera: erantzun-aukera bakoitza eta kopurua
+- 3. galdera: erantzun-aukera bakoitza eta kopurua
+- 4. galdera: erantzun-aukera bakoitza eta kopurua
+
+AZKEN BERRIKUSPENA
+Amaitu aurretik, egiaztatu webguneko testu guztiak euskaraz daudela, zenbaki eta ehuneko guztiek bat egiten dutela, eta proposamenak ez direla gauzatutako ekintza gisa aurkezten. Webguneak errubrika akademiko baterako proiektuaren arazoa, inkestaren bidezko baliozkotzea, irtenbidea, bideragarritasuna, baliabideak, mugak eta IAren erabilera gardenki azaltzea du helburu. Ez agindu nota jakin bat; kalitate handiko eta ebaluatzeko erraza den aurkezpena sortu.</pre></details></dd></div>
+      <div><dt>Helburua</dt><dd>Benetako inkesta-emaitzak webgunean erakustea, daturik asmatu gabe.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Claude-rekin izandako elkarrizketan emaitza-bertsioak n = 37 zuen. Ehunekoak erantzun-kopuruetatik kalkulatu ziren, eta erantzunen baturak 37 ematen zuela egiaztatu zen. 3. eta 4. galderak «oraindik gehitu gabe» agertu ziren.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Webguneko azken bertsioak n = 44 du. Eguneratze hori ez da Claude-rekin egin; taldearen oharren arabera, Codex-ekin egin zen: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Emaitzak Google Forms-en egiaztatu direla dio webguneak: Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>5. Errubrikarekin zuzendu eta puntuatu · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong> Bi eskaera labur:<blockquote style="margin:.5rem 0 0;padding:.5rem .75rem;border-left:3px solid var(--line)">zuzendu nire webgunea errubrika honekin</blockquote><blockquote style="margin:.5rem 0 0;padding:.5rem .75rem;border-left:3px solid var(--line)">zuzendu webgubea errubrika honekin eta eman puntuazio bat</blockquote>Beste eskaera labur batzuk antzekoak ziren eta batu dira.</dd></div>
+      <div><dt>Helburua</dt><dd>Webgunea errubrikaren irizpideen arabera zuzentzea eta puntuazio orientagarri bat jasotzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Irizpide bakoitzaren puntuazio orientagarria eta zuzenketak: izendatutako hiru alternatiba (Vinted, Wallapop, AMPA/liburu-trukea) iturriekin, kostu-taula, Bira-etiketaren ideia eta liburuekin hasteko pilotu-proposamena.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Claude-ren erantzunetan aurkitutako arazoak: (1) alternatiben lehen txartelek iturririk gabeko hipotesiak zituzten, eta iturriekin ordezkatu ziren; (2) ohiko galderetan «gastuak kalkulatu gabe daude» esaten zen, kostuen atalak 14,50 € ematen zituen bitartean, eta zuzendu zen; (3) Vinted eta Wallapop orriek ez zituzten tasen zenbatekoak ematen, beraz ez zen zenbakirik jarri; (4) Claude-k ezin izan zituen IKEA, Riva Office eta Pexels orriak ireki, eta ez ziren egiaztatutzat jo. Liburuekin hasteko proposamena taldeak berretsi behar du: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>6. Irudiak eta diseinua · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong> Diseinua eta irudiak hobetzeko prompta.<details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-box">BigarrenBira proiektuaren webguneko azken bertsioa hobetzen lagunduko didazu. Claude-ren doako bertsioa erabiltzen ari naiz: egin lana doako aukerekin, eta kontuan hartu erantzun bakarrean ezin baduzu webgune osoa berridatzi, zatika lan egin beharko dugula.
+
+PROIEKTUA
+
+BigarrenBira ikastetxeko ikasleen artean egoera onean dauden baina erabiltzen ez diren eskola-materialak berrerabili, trukatu edo maileguan emateko proposamena da. Webguneak proiektua aurkeztu eta inkestaren benetako emaitzak erakusten ditu.
+
+HELBURU NAGUSIA
+
+Hobetu webgunearen diseinua eta erabilgarritasuna: itxura erakargarria, naturala eta benetakoa izatea nahi dut, eskola-proiektu serio baten modukoa. Ez dadila izan irudi edo diseinu generiko, artifizial edo «IAk sortu duela ematen duen» baten antzekoa.
+
+HIZKUNTZA
+
+- Webgunean bisitariek ikusiko duten testu guztia euskaraz idatzi.
+- Erabili euskara naturala, zuzena eta DBHko ikasleek erraz ulertzeko modukoa.
+- Kodeko oharrak beste hizkuntza batean egon daitezke, baina webgunean agertzen den testua euskaraz izan behar da.
+
+IRUDIAK ETA ITURRIAK
+
+- Bilatu proiektuarekin bat datozen argazki errealak doako irudi-plataforma fidagarrietan, adibidez Pexels, Unsplash edo Wikimedia Commons-en.
+- Aukeratu liburuen, eskola-materialaren, kalkulagailuen, kirol-materialaren, berrerabilpenaren edo elkarbanatzearen argazki egokiak.
+- Erabili lizentzia argia duten irudiak soilik, eta egiaztatu webgune-proiektu batean erabil daitezkeela. Ez hartu irudia ikusi edo deskargatu daitekeelako bakarrik erabilera librea dela.
+- Irudi bakoitzarentzat eman iturri-orri zehatza, egilearen izena eskuragarri badago, lizentziaren esteka eta webguneko zein fitxategi-izen erabiliko den.
+- Ez erabili aurpegien lehen planoak, ikasle errealen argazkiak, marken logotipoak, ur-markak edo proiektuarekin zerikusirik ez duten argazkiak.
+- Ez asmatu irudien iturririk, egilerik edo lizentziarik.
+- Irudiak deskargatzeko edo gehitzeko aukerarik ez baduzu, eman irudi zehatzak aurkitzeko estekak eta eskatu niri fitxategiak emateko. Ez erabili ausazko edo iraungi daitezkeen irudi-estekarik.
+- Irudi bakoitzak euskarazko `alt` deskribapen egokia izan behar du.
+- Irudi berri bakoitzaren iturria eta lizentzia webguneko kreditu-atalean edo aparteko `IRUDIEN-ITURRIAK.md` fitxategi batean adierazi.
+- Ez errepikatu argazki bera hainbat ataletan, beharrezkoa ez bada.
+
+DISEINUA ETA ERABILGARRITASUNA
+
+- Hobetu koloreak, tipografia, espazioak, botoiak, txartelak eta atalen arteko hierarkia.
+- Erabili kolore natural eta atseginak, baina mantendu testuaren eta atzeko kolorearen arteko kontraste ona.
+- Diseinuak eskolako proiektu fidagarri eta zaindu baten itxura izan behar du; ez dadila izan denda komertzial baten edo haur txikientzako webgune baten antzekoa.
+- Ziurtatu mugikorretan eta ordenagailuetan ondo ikusten dela.
+- Egiaztatu nabigazio-menua, botoiak, Google Forms-erako esteka, inkesta-grafikoak, ohiko galderak eta gainerako estekak.
+- Erabili egitura irisgarria: goiburu egokiak, teklatu bidezko nabigazioa, testu-irakurterraza eta irudien `alt` testuak.
+
+DATUEN ETA EDUKIAREN FIDELTASUNA
+
+- Mantendu webgunearen helburua eta lehendik dagoen edukia.
+- Ez asmatu inkesta-emaitzarik, ehunekorik, kosturik, iturririk, baimenik, taldekiderik edo egindako jarduerarik.
+- Ez aldatu inkestako kopuruak. Erabili erantsitako fitxategietan dauden datuak, eta alderatu HTMLko eta JavaScript-eko emaitzak.
+- Inkestak 44 erantzun baditu, ez aurkeztu emaitzak ikastetxe osoko iritzia balira bezala: inkestan parte hartu duten ikasleen erantzunak direla adierazi.
+- Liburuekin hastea proba piloturako proposamena da; pilotua oraindik egin ez bada, ez idatzi eginda dagoela.
+- Ez gehitu elkarrizketarik: ez dira egingo.
+- Ez esan inkesta edo proiektua guztiz baliozkotuta dagoenik datuek hori frogatzen ez badute.
+- Webguneak emaitza berriak automatikoki eguneratzeko sistema badu, ez hautsi. Google Sheets edo Apps Script bidezko sinkronizazioa konfiguratu gabe badago, ez esan aktibo dagoela.
+
+LAN-PROZESUA
+
+1. Aztertu erantsitako azken fitxategiak eta azaldu labur:
+   - zer dagoen ondo,
+   - zer hobetu behar den,
+   - eta zein informazio ezin duzun fitxategietan egiaztatu.
+2. Ondoren, proposatu gehienez 5 lehentasunezko hobekuntza, irudi berrien ideiekin batera.
+3. Egin aldaketak fitxategi errealetan, ahal baduzu. Gorde jatorrizko fitxategien kopia bat aldatu aurretik.
+4. Claude-ren doako bertsioan fitxategiak zuzenean editatu edo irudiak deskargatu ezin badituzu:
+   - eman aldaketa bakoitzerako fitxategi-izen zehatza;
+   - azaldu non itsatsi edo zer ordezkatu;
+   - eman kode osoa behar den fitxategirako, zatirik saltatu gabe;
+   - eta zatika bidali, erantzun bakarrean gehiegi bada.
+5. Amaieran, egiaztatu:
+   - testu ikusgarri guztia euskaraz dagoela;
+   - HTMLko datuak eta JavaScript-eko datuak bat datozela;
+   - ez dagoela esteka, botoi edo menu hautsiarik;
+   - irudien iturriak eta lizentziak adierazita daudela;
+   - eta proposamena ez dela egindako pilotu gisa aurkezten.
+6. Amaierako erantzunean bereizi:
+   - zer aldatu duzun;
+   - zer fitxategi sortu edo eguneratu dituzun;
+   - zer ezin izan duzun egiaztatu;
+   - eta zer egin behar dudan nik webgunea ikusteko edo falta diren irudiak gehitzeko.
+
+Ez aldatu kanpoko Google Forms-a edo beste kontu bat; webguneko fitxategiak bakarrik landu. Ez agindu 10eko nota: azaldu hobekuntzek errubrika betetzen nola laguntzen duten, eta zer froga erreal falta den oraindik.</pre></details><p class="small mt-5">Lehenago, irudiak txertatzeko beste eskaera bat egin zen (gaztelaniaz; laburpena, ez hitzez hitzekoa): irudi-etiketak eta CSS klaseak eskatu ziren hasieran, katalogoko txartelentzat eta prozesuarentzat.</p></dd></div>
+      <div><dt>Helburua</dt><dd>Irudiak gehitzea eta diseinua zaintzea, iturri eta lizentzia egiaztagarriekin.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Lehenengo, SVG marrazki-markatzaileak. Gero HTML zuzenketak (publikoaren txartelak batu, argazkiaren gaineko pegatina kendu, pilotuaren testua argitu) eta Liburuak txartelerako irudi berri baten proposamena (Brett Jordan, Unsplash lizentzia; orria irakurri zen, irudia ez zen deskargatu). Claude-k ez zuen <code>style.css</code> ikusi eta ez zuen koloreen edo tipografiaren diseinurik aldatu.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Argazkiak Pexels-ekoak direla adierazi da kredituetan, baina Claude-k ezin izan zituen orriak egiaztatu: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>7. Webgunearen berrikuspena eta amaitzeko falta zena · Codex</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Codex</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Jatorrizko testua ez dago erantsitako materialean. Hiru eskaera batu dira: (a) proiektua aztertu eta euskarazko testuak, inkestako datuak, mugikorreko itxura, menuak, kolore-kontrastea, grafikoen azalpenak, loturak eta botoiak hobetzea, daturik asmatu gabe eta beharrezko hobekuntzak bakarrik eginez; (b) webgune osoa amaitzeko zer falta zen aztertzea; (c) webguneko diseinua eguneratuta zegoen galdetzea, aldaketak nabarmen ikusten ez zirelako.</dd></div>
+      <div><dt>Helburua</dt><dd>Webgunearen kalitatea hobetzea eta zer falta zen jakitea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>8. Baliabideak eta kostuak · Codex</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Codex</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Jatorrizko testua ez dago erantsitako materialean. Aurrekontua eta baliabideen atala osatzeko laguntza eskatu zen. Kostuak egiaztatu beharreko erreferentzia gisa aurkeztu behar dira.</dd></div>
+      <div><dt>Helburua</dt><dd>Baliabideen eta kostuen atala osatzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Webguneko aurreko bertsioak 14,50 €-ko aurrekontua zuen (13,98 € + 0,52 €). Claude-k ez zituen kostu horiek sortu, eta Riva Office-ko 0,52 € ezin izan zen egiaztatu; 2026-12-01ean kendu da (ikus 13. sarrera). Zein tresnak sortu zituen: Froga gehitu gabe</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Prezioak erreferentziakoak dira eta erosi aurretik egiaztatu behar dira: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>9. Inkestako emaitzak eta eguneratzea · Codex</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Codex</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Jatorrizko testua ez dago erantsitako materialean. Inkesta-emaitzak webgunean sartzea eta erantzun berriekin automatikoki eguneratzeko aukera aztertzea eskatu zen. Sinkronizazioa konfiguratu gabe badago, ez esan aktibo dagoela.</dd></div>
+      <div><dt>Helburua</dt><dd>Emaitza errealak erakustea eta eguneratzeko bidea aztertzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Webguneko azken bertsioak n = 44 erakusten du. Sinkronizazio automatikoa ez da aktibo gisa aurkezten. HTMLko datuak eta JavaScript-ekoak bat datozen: Froga gehitu gabe</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Emaitzak Google Forms-en egiaztatu direla dio webguneak: Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>10. Diseinua eta irudiak · Codex</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Codex</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Jatorrizko testua ez dago erantsitako materialean. Webgunea naturalagoa eta erakargarriagoa egitea, proiektuarekin lotutako irudiak erabiltzea, irudi-iturriak eta lizentziak adieraztea, eta mugikorretan zein ordenagailuetan ondo ikustea eskatu zen.</dd></div>
+      <div><dt>Helburua</dt><dd>Diseinua eta irudiak hobetzea, iturri eta lizentzia egiaztagarriekin.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Webguneko kredituetan hiru Pexels argazki aipatzen dira. Froga gehitu gabe</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Pexels orriak eta lizentziak egiaztatu dira: Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>11. Claude-ren bideoaren berrikuspena · Codex</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Codex</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Jatorrizko testua ez dago erantsitako materialean. Claude-ren bideoan aipatutako hobekuntzak aztertu eta euskarazko webgunean aplikatzea eskatu zen. Bideoaren arabera, liburuak lehen piloturako proposatzea iradoki zen; hau proposamena da, ez egindako proba.</dd></div>
+      <div><dt>Helburua</dt><dd>Bideoko gomendioak webgunean aplikatzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Liburuekin hasteko pilotu-proposamena webgunean dago, proposamen gisa. Claude-k ere proposatu zuen elkarrizketa honetan, inkestaren datuetatik abiatuta (43 erantzunetatik 29k liburuak aukeratu zituzten).</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Proposamena taldeak berretsi behar du: Froga gehitu gabe</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Pilotua ez da egin.</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>12. Kalkulu-orriko emaitzekin eguneratzea · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong><details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-wrap">Eguneratu erantsitako `index_7_2.html` fitxategia Google Sheets kalkulu-orri honetako azken datuekin:
+https://docs.google.com/spreadsheets/d/1Adgvxr7D5LhDrDvUayIkhO6I-N-Rn9L98S3b7qdXjAE/edit?pli=1&amp;gid=428942316#gid=428942316
+
+Kontuan hartu jarraibide hauek:
+
+1. **Datuen erauzketa eta eguneratzea**:
+   - Aztertu kalkulu-orriko 428942316 `gid`-a (erantzunen taula) eta erauzi erantzun kopuru osoa (`n`) zein galdera bakoitzaren emaitza berriak.
+   - Eguneratu HTMLko `data-emaitza-kopurua`, `data-emaitza-data`, `data-q1-bai`, `data-q1-portz`, `data-q2-bai`, `data-q2-portz`, `data-liburuak` eta gainerako attribute/kopuru guztiak.
+   - Eguneratu `#galderak`, `#galdera-emaitzak` eta `#emaitza-txartelak` ataletan erakusten diren testuak, portzentajeak eta erantzun-kopuruak.
+
+2. **Koherentzia eta gardentasuna**:
+   - Ziurtatu ehunekoak eta zenbakiak berriro kalkulatzen direla erantzun kopuru berriaren arabera.
+   - Sinkronizazio-eremuetan edo testuetan adierazi azken egiaztapena gaurko datarekin egin dela.
+   - Ez asmatu daturik; galderaren bat erantzun gabe badago, adierazi oraindik daturik ez dagoela.
+
+3. **Emaitza**:
+   - Eman `index_7_2.html` fitxategiaren kode osoa berriro idatzita eta eguneratuta, zatirik saltatu gabe, fitxategia zuzenean ordezkatu ahal izateko.
+   - Eman aldaketa nagusien laburpen bat euskaraz.</pre></details></dd></div>
+      <div><dt>Helburua</dt><dd>Webguneko inkesta-emaitzak Google Sheets-eko azken datuekin eguneratzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>2026-12-01ean orriak 68 erantzun zituen. Claude-k orria irakurri zuen, eta errenkadak zenbatu zituen kodean; zenbaketa bi irakurketa independenteekin bat etorri zen. Zenbaki zaharrak (20 eta 24, n = 44 garaikoak) zuzendu ziren, eta emaitzak JavaScript-ek betetzen ditu.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Orriko datuek ez zuten aldaketarik izan aurreko irakurketarekin alderatuta. Sinkronizazio automatikoa ez dago aktibo.</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>13. Prezio eta kostu errealak bilatzea · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong><details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-wrap">Jokatuko duzu web-garatzaile eta ikerketa-laguntzaile gisa. Eguneratu erantsitako `index_7_2_1.html` fitxategia interneten bilatutako benetako prezio eta kostuekin.
+
+ZEREGINA:
+1. Bilatu interneten "BigarrenBira" ikasle-proiektuaren prototiporako behar diren material hauen gaur egungo prezio errealak (Espainiako merkatuan edo denda ezagunetan, adibidez IKEA, Amazon, bulego-material denda digitalak, etab.):
+   - Materiala jasotzeko eta gordetzeko kaxa gardenak (tapa eta ~22 litrokoak, adibidez IKEA SAMLA motakoak).
+   - Errotuladore iraunkorrak / markatzaileak etiketak idazteko.
+   - Beharrezko beste edozein material txiki (etiketak, etab., kostua badute).
+2. Bilatu denda edo hornitzaile bakoitzaren webgune ofiziala eta lortu esteka (URL) zuzena froga edo iturri gisa.
+3. Eguneratu `index_7_2_1.html` fitxategiko JavaScript zatiko `COSTUAK` array-a edo dagokion kostu-taula (`#kostu-taula`), sartuz:
+   - Prezio zehatzak (€tan).
+   - Egiaztatutako iturriaren izena eta esteka zuzena (`&lt;a&gt;` etiketa bidezkoak, `target="_blank" rel="noopener noreferrer"` erabiliz).
+   - Egiaztapen-data.
+4. Kalkulatu berriro aurrekontu totala edo orientagarria datu erreal horietan oinarrituta.
+
+BALDINTZAK:
+- Webgunean ikusgai egongo den testu eta ohar guztia euskaraz mantendu behar da (euskara naturala eta argia).
+- Ez asmatu preziorik edo estekarik: aurkitzen ez duzun elementu bat balio ez-egiaztatua edo `null` gisa utzi, benetako esteka eta prezioa lortu arte.
+- Eman fitxategi osoaren kode eguneratua, zatirik saltatu gabe, zuzenean kopiatu eta erabiltzeko moduan, eta egin aldaketa nagusien laburpen labur bat euskaraz.</pre></details></dd></div>
+      <div><dt>Helburua</dt><dd>Kostuen taula benetako prezio eta estekekin eguneratzea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>IKEA SAMLA kaxa (6,99 €, 22 l) eta Staedtler Lumocolor 350 paketea (6 unitate, 14,61 €) 2026-12-01ean irakurri ziren, orrien estekekin. Egiaztatutako gutxieneko kostua 28,59 € da.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Aurreko 0,52 €-ko errotuladorea (Riva Office) kendu da, ezin izan zelako egiaztatu. Etiketen prezioa ez zen aurkitu eta egiaztatu gabe utzi da. Ez dira Amazon edo Fnac irakurri.</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>14. Inkesta-emaitzen grafikoak · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Hitzez hitzekoa.</strong><details class="mt-5"><summary>Ikusi hitzez hitzeko prompta</summary><pre class="pre-wrap">Jokatuko duzu web-garatzaile eta interfaze (UI/UX) diseinatzaile aditu gisa. Mesedez, berritu eta hobetu nire webgunearen kodea, inkestaren datuak eta ehunekoak askoz ere modu bisualagoan, erakargarriagoan eta grafikoagoan erakusteko.
+
+ZEREGINA:
+1. **Grafiko bisualak eta eragingarriak sortu**: 
+   - Egungo ehunekoak eta zenbakiak modu soil batean zerrendatu beharrean, gehitu barra-grafiko dinamikoak (CSS edo SVG bidez eginak, kanpoko liburutegi astunik erabili gabe) edo diseinu bisual azkarrak galdera bakoitzaren emaitzak argi ikusteko.
+   - Ziurtatu txartel bakoitzak (`card`) mailakatze edo egitura garbia duela, irakurtzeko erraza izan dadin.
+2. **Diseinu egokitua (Responsive)**: 
+   - Grafiko eta elementu bisual horiek ezin hobeto egokitu behar dira bai mugikorretan, bai tabletetan eta baita ordenagailuetan ere.
+3. **Estiloa eta koloreak**: 
+   - Erabili webgunearen gainerako kolore-paleta natural eta profesionalarekin bat datozen koloreak (adibidez, tonu berdeak eta neutroak), itxura txukuna eta sinesgarria emateko.
+4. **Irisgarritasuna eta testuak**: 
+   - Eduki eta testu ikusgarri guztiak euskaraz mantendu. Gehitu ere grafikoen testu bidezko azalpen edo laburpenak (irisgarritasuna bermatzeko).
+
+Eman iezadazu fitxategi osoaren kode eguneratua, zatirik saltatu gabe, zuzenean kopiatu eta ordezkatu ahal izateko, eta azaldu labur euskaragaz zer aldaketa bisual eta tekniko egin dituzun grafikoak hobetzeko.</pre></details></dd></div>
+      <div><dt>Helburua</dt><dd>Inkesta-emaitzak grafiko argi eta irisgarriekin erakustea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Zenbakiak (batez ere zerrenda-itxura) ordezkatzeko CSS hutseko grafikoak: laburpen-txartelak eraztunekin, barra pilatuak, sailkapen-barrak 4. galderarentzat eta testu bidezko azalpenak. Claude-k kalkulu-orria berriro irakurri zuen: 71 erantzun 2026-12-03ra arte (hiru gehiago 70.–72. errenkadetan), eta datuak horrekin eguneratu ziren.</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Egiaztatu gabeko datuak ez dira gehitu. Sinkronizazio automatikoa ez dago aktibo.</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  <details class="card mt-1">
+    <summary>15. Etiketen atala eta kostuen taula · Claude</summary>
+    <div class="alt"><dl>
+      <div><dt>Tresna</dt><dd>Claude</dd></div>
+      <div><dt>Prompta</dt><dd><strong>Laburpena; ez da hitzez hitzekoa.</strong> Taldeak prompt bat eta etiketen bi irudiko PDF bat eman zituen: Kostuak ataleko «Etiketak» azpiatala sortzea (lehen irudia integratuz, bigarrena antolaketa-erreferentzia gisa), kostuen taula eguneratzea (kraft etiketak 6,75 €, guztizko partziala 35,34 €), karpeta berririk ez sortzea eta daturik ez asmatzea.</dd></div>
+      <div><dt>Helburua</dt><dd>Etiketen azpiatala diseinatzea eta kostuen taula irakurgarriago eta egiaztagarriago egitea.</dd></div>
+      <div><dt>IAren erantzunetik zer erabili zen</dt><dd>Etiketak azpiatala (irudi nagusia, lau etiketa-motaren txartelak CSS/SVG marrazkiekin) eta kostuen taula berria (hornitzailea, kantitatea, egiaztapen-data, BEZa eta bidalketa-oharra, guztizko partziala 35,34 €).</dd></div>
+      <div><dt>Zer onartu, baztertu edo zuzendu zen</dt><dd>Bigarren irudiko argazkiak (testu asmatuekin, marka-itxurakoak) ez dira erabili; antolaketa bakarrik hartu da erreferentzia gisa. Plastikozko eta premium etiketak ez dira sartu, eskatutako lau motetan ez zeudelako. Dorge Envoltorios eta Packnpaper orriak ezin izan ditu Claude-k ireki; prezioak eta ezaugarriak taldeak emandako datuak dira, eta egiaztapen-data zehaztu gabe dago.</dd></div>
+      <div><dt>Taldeak egindako egiaztapena edo aldaketa</dt><dd>Froga gehitu gabe</dd></div>
+      <div><dt>Froga (pantaila-argazkia edo esteka)</dt><dd>Froga gehitu gabe</dd></div>
+    </dl></div>
+  </details>
+  </div>
+
+  <div class="card mt-1">
+    <h3>Oraindik frogatu gabe dagoena</h3>
+    <ul class="list mt-75">
+      <li>Codex-i egindako eskaeren jatorrizko testua eta pantaila-argazkiak: oraingoz laburpenak bakarrik daude.</li>
+      <li>Claude-ren bideoaren gomendioak: zein bideo eta zein gomendio zehatz aplikatu ziren. Froga gehitu gabe</li>
+      <li>Google Forms-eko emaitzen eguneratze automatikoa konfiguratu gabe dago; ez da aktibo gisa aurkezten.</li>
+      <li>Etiketen hornitzaileen orriak (Dorge Envoltorios, Packnpaper): BEZa eta bidalketa-gastuak ez daude egiaztatuta, eta Packnpaper-en prezioa ez dago egiaztatuta.</li>
+      <li>Proba pilotua ez da egin.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p><strong>BigarrenBira</strong> · «IA vs IA» ikasgela-proiektua · Andoain</p>
+  <p class="small"><a href="index.html">Webgune nagusira itzuli</a> · <a href="#hasiera">Orriaren hasierara</a></p>
+</footer>
+
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var btn = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav');
+  if (!btn || !nav) return;
+  btn.addEventListener('click', function () {
+    var open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function (e) {
+    if (e.target.closest('a')) {
+      nav.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+})();
+</script>
+</body>
+</html>
