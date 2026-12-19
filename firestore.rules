@@ -1,0 +1,167 @@
+rules_version = '2';
+
+// BigarrenBira · Firestore segurtasun-arauak
+// ALDATU: 'ikastetxea[.]eus' lerroa zure ikastetxeko posta-domeinuarekin (adib. 'andoain[.]eus').
+// Domeinua ez baduzu aldatzen, inork ezin izango du plataforma erabili (segurua da: lehenespenez ezer ez da onartzen).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function sartuta() { return request.auth != null; }
+    function domeinuaOndo() { return request.auth.token.email.matches('.*@ikastetxea[.]eus'); }
+    function baimenduta() { return sartuta() && request.auth.token.email_verified == true && domeinuaOndo(); }
+    function irakaslea() { return baimenduta() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function aktiboa() { return baimenduta() && !exists(/databases/$(database)/documents/blokeatuak/$(request.auth.uid)); }
+    // Gehienezko prezioa: irakasleen taulakoa, edo 100 € ez badago.
+    function prezioMuga(kat, eg) {
+      return (exists(/databases/$(database)/documents/prezioak/taula)
+              && get(/databases/$(database)/documents/prezioak/taula).data.get(kat, {}).get(eg, null) != null)
+        ? get(/databases/$(database)/documents/prezioak/taula).data[kat][eg] : 100;
+    }
+
+    // Irakasleak: Firebase kontsolan eskuz sortzen dira (admins/{uid}); ezin da aplikaziotik idatzi.
+    match /admins/{uid} {
+      allow read: if sartuta() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Profilak: izengoitia (benetako izena ez da gordetzen). Norberak bakarrik idatzi dezake.
+    match /profilak/{uid} {
+      allow read: if baimenduta();
+      allow create, update: if sartuta() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['alias'])
+        && request.resource.data.alias is string
+        && request.resource.data.alias.size() >= 3 && request.resource.data.alias.size() <= 24
+        && !request.resource.data.alias.matches('.*@.*');
+      allow delete: if false;
+    }
+
+    // Blokeatutako kontuak: irakasleek kudeatzen dituzte; norberak bere egoera irakur dezake.
+    match /blokeatuak/{uid} {
+      allow get: if sartuta() && (request.auth.uid == uid || irakaslea());
+      allow list: if irakaslea();
+      allow write: if irakaslea();
+    }
+
+    // Salaketak eta abisuak: edozein ikaslek sor dezake; irakasleek bakarrik ikusi eta kudeatu.
+    match /salaketak/{id} {
+      allow read, update, delete: if irakaslea();
+      allow create: if aktiboa()
+        && request.resource.data.keys().hasOnly(['egileaUid','egileaAlias','noriUid','noriAlias','mota','arrazoia','testua','erreferentzia','egoera','sortuta'])
+        && request.resource.data.egileaUid == request.auth.uid
+        && request.resource.data.egileaAlias is string && request.resource.data.egileaAlias.size() <= 24
+        && request.resource.data.noriUid is string && request.resource.data.noriUid.size() <= 128
+        && request.resource.data.noriAlias is string && request.resource.data.noriAlias.size() <= 24
+        && request.resource.data.mota in ['salaketa','automatikoa']
+        && request.resource.data.arrazoia in ['lengoaia','jazarpena','iruzurra','bestelakoa']
+        && request.resource.data.testua is string && request.resource.data.testua.size() <= 300
+        && request.resource.data.erreferentzia is string && request.resource.data.erreferentzia.size() <= 60
+        && request.resource.data.egoera == 'berria'
+        && request.resource.data.sortuta == request.time;
+    }
+
+    // Mezuak (eskaera bakoitzeko, laburrak): eskaeraren bi parte-hartzaileek bakarrik ikusten dituzte.
+    match /mezuak/{id} {
+      allow read: if baimenduta() && (resource.data.jabeaUid == request.auth.uid || resource.data.eskatzaileUid == request.auth.uid);
+      allow create: if aktiboa()
+        && request.resource.data.keys().hasOnly(['eskaeraId','jabeaUid','eskatzaileUid','norUid','norAlias','testua','sortuta'])
+        && request.resource.data.norUid == request.auth.uid
+        && (request.resource.data.jabeaUid == request.auth.uid || request.resource.data.eskatzaileUid == request.auth.uid)
+        && request.resource.data.testua is string
+        && request.resource.data.testua.size() >= 1 && request.resource.data.testua.size() <= 300
+        && request.resource.data.norAlias is string && request.resource.data.norAlias.size() <= 24
+        && exists(/databases/$(database)/documents/eskaerak/$(request.resource.data.eskaeraId))
+        && get(/databases/$(database)/documents/eskaerak/$(request.resource.data.eskaeraId)).data.jabeaUid == request.resource.data.jabeaUid
+        && get(/databases/$(database)/documents/eskaerak/$(request.resource.data.eskaeraId)).data.eskatzaileUid == request.resource.data.eskatzaileUid
+        && request.resource.data.sortuta == request.time;
+      allow update: if false;
+      allow delete: if irakaslea();
+    }
+
+    // Prezio-taula (irakasleek markatua: gehienezko prezioak) eta entrega-puntuak
+    match /prezioak/{dok} {
+      allow read: if baimenduta();
+      allow write: if irakaslea();
+    }
+    match /puntuak/{dok} {
+      allow read: if baimenduta();
+      allow write: if irakaslea();
+    }
+
+    // Anuntzioak
+    match /anuntzioak/{id} {
+      allow read: if baimenduta();
+
+      allow create: if aktiboa()
+        && request.resource.data.keys().hasOnly(['jabeaUid','jabeaAlias','izenburua','argazkia','kategoria','egoera','mota','prezioa','trukeaNahi','puntuaId','puntuaIzena','egoeraAnuntzioa','sortuta'])
+        && request.resource.data.keys().hasAll(['jabeaUid','jabeaAlias','izenburua','argazkia','kategoria','egoera','mota','prezioa','trukeaNahi','puntuaId','puntuaIzena','egoeraAnuntzioa','sortuta'])
+        && request.resource.data.jabeaUid == request.auth.uid
+        && request.resource.data.jabeaAlias is string
+        && request.resource.data.jabeaAlias == get(/databases/$(database)/documents/profilak/$(request.auth.uid)).data.alias
+        && request.resource.data.argazkia is string && request.resource.data.argazkia.size() <= 150000
+        && (request.resource.data.argazkia == '' || request.resource.data.argazkia.matches('data:image/jpeg;base64,.*'))
+        && request.resource.data.jabeaAlias.size() >= 1 && request.resource.data.jabeaAlias.size() <= 24
+        && request.resource.data.izenburua is string
+        && request.resource.data.izenburua.size() >= 3 && request.resource.data.izenburua.size() <= 80
+        && request.resource.data.kategoria in ['liburuak','kalkulagailuak','kirol-materiala','bestelakoa']
+        && request.resource.data.egoera in ['bigarren','hirugarren']
+        && request.resource.data.mota in ['salmenta','trukea','oparitu']
+        && request.resource.data.egoeraAnuntzioa == 'eskuragarri'
+        && request.resource.data.trukeaNahi is string && request.resource.data.trukeaNahi.size() <= 80
+        && request.resource.data.puntuaId is string && request.resource.data.puntuaId.size() <= 40
+        && request.resource.data.puntuaIzena is string && request.resource.data.puntuaIzena.size() <= 60
+        && request.resource.data.sortuta == request.time
+        && (
+          (request.resource.data.mota == 'trukea' && request.resource.data.prezioa == null && request.resource.data.trukeaNahi.size() > 0)
+          ||
+          (request.resource.data.mota == 'oparitu' && request.resource.data.prezioa == 0)
+          ||
+          // Salmenta: ikasleak jartzen du prezioa, baina ezin du irakasleen gehienezkoa gainditu
+          // (taulan ez badago, gehienez 100 €).
+          (request.resource.data.mota == 'salmenta' && request.resource.data.prezioa is number
+            && request.resource.data.prezioa >= 0
+            && request.resource.data.prezioa <= prezioMuga(request.resource.data.kategoria, request.resource.data.egoera))
+        );
+
+      // Jabeak egoera bakarrik alda dezake (itxi edo erreserbatu); irakasleek edozer.
+      allow update: if baimenduta() && (
+        (resource.data.jabeaUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['egoeraAnuntzioa'])
+          && request.resource.data.egoeraAnuntzioa in ['itxia','erreserbatuta'])
+        || irakaslea()
+      );
+
+      allow delete: if baimenduta() && (resource.data.jabeaUid == request.auth.uid || irakaslea());
+    }
+
+    // Eskaerak: eskatzaileak, anuntzioaren jabeak eta irakasleek bakarrik ikusten dituzte
+    match /eskaerak/{id} {
+      allow read: if baimenduta() && (resource.data.eskatzaileUid == request.auth.uid || resource.data.jabeaUid == request.auth.uid || irakaslea());
+
+      allow create: if aktiboa()
+        && request.resource.data.keys().hasOnly(['anuntzioId','anuntzioIzenburua','eskatzaileUid','eskatzaileAlias','jabeaUid','eskaintza','egoera','sortuta'])
+        && request.resource.data.keys().hasAll(['anuntzioId','anuntzioIzenburua','eskatzaileUid','eskatzaileAlias','jabeaUid','eskaintza','egoera','sortuta'])
+        && request.resource.data.eskatzaileUid == request.auth.uid
+        && request.resource.data.eskatzaileAlias is string && request.resource.data.eskatzaileAlias.size() <= 24
+        && request.resource.data.eskaintza is string && request.resource.data.eskaintza.size() <= 80
+        && request.resource.data.anuntzioIzenburua is string && request.resource.data.anuntzioIzenburua.size() <= 80
+        && request.resource.data.egoera == 'eskatua'
+        && request.resource.data.sortuta == request.time
+        && exists(/databases/$(database)/documents/anuntzioak/$(request.resource.data.anuntzioId))
+        && get(/databases/$(database)/documents/anuntzioak/$(request.resource.data.anuntzioId)).data.jabeaUid == request.resource.data.jabeaUid
+        && request.resource.data.jabeaUid != request.auth.uid
+        && get(/databases/$(database)/documents/anuntzioak/$(request.resource.data.anuntzioId)).data.egoeraAnuntzioa == 'eskuragarri';
+
+      // Anuntzioaren jabeak onartu edo baztertu; irakasleek entregatuta markatu.
+      allow update: if baimenduta() && (
+        (resource.data.jabeaUid == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['egoera'])
+          && request.resource.data.egoera in ['onartua','baztertua'])
+        || (irakaslea()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['egoera']))
+      );
+
+      allow delete: if baimenduta() && (resource.data.eskatzaileUid == request.auth.uid || irakaslea());
+    }
+  }
+}
